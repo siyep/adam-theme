@@ -43,7 +43,7 @@ npm run pack
 
 ## 来源说明
 
-灵感来自 Colex 风格，代码原创，基于 DStatus 官方主题模板开发。
+设计灵感借鉴自 mjj.co.fo 的 Colex 主题风格，感谢原作者。代码基于 DStatus 官方主题模板原创开发，未复制对方源码。
 
 ## License
 
