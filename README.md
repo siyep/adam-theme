@@ -4,6 +4,12 @@
 
 当前版本：**1.8.6**
 
+## 效果图
+
+![首页](screenshots/home.png)
+
+![网络质量](screenshots/network-quality.png)
+
 ## 直接下载使用
 
 两个版本可选：
