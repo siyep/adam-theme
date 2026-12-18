@@ -916,7 +916,7 @@ const CosmosBackdrop = memo(function CosmosBackdrop() {
   );
 });
 
-/** 顶栏右上角 Colex 状态胶囊（● 10/10 在线 | ¥2,832.20 👁），严格使用真实 SDK overview 与 assetPreview */
+/** 顶栏右上角 Adam 状态胶囊（● 10/10 在线 | ¥2,832.20 👁），严格使用真实 SDK overview 与 assetPreview */
 function HeaderStatusCapsule() {
   const ds = getSdk();
   const fm = ds.format;

@@ -428,7 +428,7 @@ export function PurchaseBar({
   );
 }
 
-/** GPU 合成 Colex 风格长方形小块微光段条（直角/1px 微圆角矩形块 + 块间细缝 + 柔和渐变与微光扫过） */
+/** GPU 合成 Adam 风格长方形小块微光段条（直角/1px 微圆角矩形块 + 块间细缝 + 柔和渐变与微光扫过） */
 export function MetricBar({
   percent,
   severity = "ok",

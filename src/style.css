@@ -1011,7 +1011,7 @@ html.ds-has-wallpaper .obs-cosmos-stage {
   }
 }
 
-/* 顶栏右上 Colex 状态胶囊（● 10/10 在线 | ¥2,832.20 👁） */
+/* 顶栏右上 Adam 状态胶囊（● 10/10 在线 | ¥2,832.20 👁） */
 .obs-header-capsule {
   background-color: rgba(18, 18, 21, 0.92);
   border-color: var(--obs-hair);
@@ -2080,7 +2080,7 @@ button.obs-m-col:hover {
 
 /* ==========================================================================
    7. COLEX-STYLE RECTANGULAR MICRO-BRICK SEGMENTED METRIC BARS & PILLS
-   - 借鉴 Colex 原版长方形小块段条：直角/1px 微圆角扁长矩形块（10px 宽 + 2px 细缝，非胶囊颗粒、非粗方块），
+   - 借鉴 Adam 原版长方形小块段条：直角/1px 微圆角扁长矩形块（10px 宽 + 2px 细缝，非胶囊颗粒、非粗方块），
      底轨低调融入暖黑，填充采用左柔淡→右微亮丝滑渐变与轻纱扫光；
    - 全部 mask-image + clip-path + GPU translate3d，零额外 DOM 与零布局重排。
    ========================================================================== */
@@ -2316,7 +2316,7 @@ button.obs-m-col:hover {
 }
 
 /* ==========================================================================
-   9. SERVICE STATUS UNIFIED OBSERVATORY BOARD & GLOWING ORB (对齐 Colex 截图 3)
+   9. SERVICE STATUS UNIFIED OBSERVATORY BOARD & GLOWING ORB (对齐 Adam 截图 3)
    ========================================================================== */
 
 .obs-svc-board {

@@ -22,8 +22,8 @@
 要求：DStatus ≥ 2.26.12.009。
 
 SHA-256（可选校验，安装不需要）：
-- 1.8.5：`fc6b768498c4f37bfd1bb8dd0f9e3637a8f93ce3f937a38539c1d559e409707d`
-- 1.8.6：`ad3a9fba2779686d50084d39bde7fbe361ab8b546b767674ccfbf2f35f5bac7c`
+- 1.8.5：`9fbe760de4d0ff994c58e5f81ed2d60c2f670fbe6e441e1aa469112e5391f4ce`
+- 1.8.6：`b1f4309f3ed2f16d5fa1793a55c0b768d14c66de6c079ae1e684c567d2bd2513`
 
 ## 从源码构建
 
@@ -40,6 +40,10 @@ npm run pack
 
 - 前台访客主题，覆盖 home / node / network-quality / service-status 四个页面。
 - 1.8.6 性能优化：次级页路由懒加载、星云噪声查表、浅色模式延迟绘制，视觉与 1.8.5 一致。
+
+## 来源说明
+
+灵感来自 Colex 风格，代码原创，基于 DStatus 官方主题模板开发。
 
 ## License
 

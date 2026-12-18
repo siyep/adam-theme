@@ -506,7 +506,7 @@ export function NetworkQualityPage() {
 
   return (
     <div className="space-y-4">
-      {/* 顶部大圆角观测台面板（对齐 Colex 截图 2：NETWORK TELEMETRY · LATENCY MATRIX + 独立范围药丸 + 全网 24 段健康走势） */}
+      {/* 顶部大圆角观测台面板（对齐 Adam 截图 2：NETWORK TELEMETRY · LATENCY MATRIX + 独立范围药丸 + 全网 24 段健康走势） */}
       <section className="obs-page-head obs-nq-head ds-surface relative rounded-2xl border p-5 sm:p-6">
         <div className="obs-sheen-clip" aria-hidden="true">
           <span className="obs-sheen-line" />
@@ -838,7 +838,7 @@ export function NetworkQualityPage() {
         </div>
       </section>
 
-      {/* 右对齐图例行（对齐 Colex 截图 2：良好/正常 · 延迟偏高 · 异常或高丢包） */}
+      {/* 右对齐图例行（对齐 Adam 截图 2：良好/正常 · 延迟偏高 · 异常或高丢包） */}
       <div className="obs-nq-legend flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-[2px] bg-[var(--obs-mint)]" />
@@ -1244,7 +1244,7 @@ export function NetworkQualityPage() {
                           );
                         })}
 
-                        {/* 海外列（按运营商合并模式固定对齐 Colex 8 列矩阵，无海外探测目标时展示 —） */}
+                        {/* 海外列（按运营商合并模式固定对齐 Adam 8 列矩阵，无海外探测目标时展示 —） */}
                         {showSyntheticOverseas && (
                           <td className="px-1.5 lg:px-2 py-2 font-mono whitespace-nowrap">
                             <div className="leading-tight">

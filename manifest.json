@@ -1,11 +1,11 @@
 {
   "format": 1,
   "type": "theme",
-  "id": "colex-observatory",
+  "id": "adam-observatory",
   "name": "Adam",
   "description": "暖黑星尘观测台主题：12.16 万颗分形域扭曲星云与随机游走不规则星团（无黑洞、无十字星）、64 轨流星雨。",
   "version": "1.8.6",
-  "author": "Colex Observatory",
+  "author": "Adam",
   "license": "MIT",
   "engines": {
     "dstatus": ">=2.26.12.009"

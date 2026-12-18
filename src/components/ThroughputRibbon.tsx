@@ -238,7 +238,7 @@ export const ThroughputRibbon = memo(function ThroughputRibbon({
         }
       };
 
-      // Silky Colex-grade warm golden aurora fill divided into crisp rectangular micro-bricks (10x4px rhythm)
+      // Silky Adam-grade warm golden aurora fill divided into crisp rectangular micro-bricks (10x4px rhythm)
       buildSpline();
       ctx.lineTo(pts[BUFFER_LEN - 1].x, baseY);
       ctx.lineTo(pts[0].x, baseY);

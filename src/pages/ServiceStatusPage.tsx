@@ -594,7 +594,7 @@ function ServiceDetailView({ serviceKey }: { serviceKey: string }) {
   );
 }
 
-/** 紧凑单行服务空态行：严格对齐 Colex 截图 3 服务行高度与节奏，拒绝整屏大空盒 */
+/** 紧凑单行服务空态行：严格对齐 Adam 截图 3 服务行高度与节奏，拒绝整屏大空盒 */
 function ServiceEmptyChamber({
   badgeLabel,
   title,
@@ -861,7 +861,7 @@ export function ServiceStatusPage({ serviceKey }: { serviceKey?: string }) {
         />
       )}
 
-      {/* 一体化观测台服务主看板（严格对齐 Colex 截图 3：SERVICE STATUS · AVAILABILITY + 发光绿点标题 + 右侧薄荷 100.00% + 三列服务行 + 对齐底栏） */}
+      {/* 一体化观测台服务主看板（严格对齐 Adam 截图 3：SERVICE STATUS · AVAILABILITY + 发光绿点标题 + 右侧薄荷 100.00% + 三列服务行 + 对齐底栏） */}
       <section className={`obs-svc-board obs-panel ds-surface relative rounded-2xl border ${tone.banner}`}>
         <div className="obs-sheen-clip" aria-hidden="true">
           <span className="obs-sheen-line" />
@@ -1054,7 +1054,7 @@ export function ServiceStatusPage({ serviceKey }: { serviceKey?: string }) {
         </div>
       </section>
 
-      {/* 近 30 天事件记录（严格对齐 Colex 截图 3：左最近事件 / 右副标 / 紧凑居中平静空态） */}
+      {/* 近 30 天事件记录（严格对齐 Adam 截图 3：左最近事件 / 右副标 / 紧凑居中平静空态） */}
       <section className="obs-panel ds-surface relative rounded-2xl border p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
