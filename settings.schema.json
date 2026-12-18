@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "accentColor": {
+      "type": "string",
+      "format": "color",
+      "title": "主题强调色",
+      "description": "主题强调色，用于重点指标与图标点缀，与官方默认主题配色相互独立（十六进制 #RGB / #RRGGBB；默认 #f0b35a 自动适配暗/浅色无障碍对比度）",
+      "default": "#f0b35a"
+    },
+    "density": {
+      "type": "string",
+      "title": "卡片密度",
+      "description": "调整首页节点卡片与列表的间距紧凑程度",
+      "enum": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    },
+    "layoutWidth": {
+      "type": "string",
+      "title": "页面画布宽度",
+      "description": "控制桌面端内容区最大宽度：adaptive（默认，同官方主题 1536px，网络质量宽表自适应放宽）、focused（紧凑居中 1152px）、full（超宽屏铺满至 2560px）",
+      "enum": [
+        "adaptive",
+        "focused",
+        "full"
+      ],
+      "default": "adaptive"
+    },
+    "showIspRoutes": {
+      "type": "boolean",
+      "title": "首页显示三网回程标签",
+      "description": "在三网模式下显示电信、联通、移动的回程线路档位标签",
+      "default": true
+    },
+    "showSparklines": {
+      "type": "boolean",
+      "title": "展示 24h 网络走势与历史图表",
+      "description": "控制首页 24 小时网络趋势条及节点详情历史曲线是否默认展开",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

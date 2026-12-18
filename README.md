@@ -1,0 +1,33 @@
+# Adam Theme for DStatus
+
+暖黑星尘观测台主题：12.16 万颗分形域扭曲星云与随机游走不规则星团（无黑洞、无十字星）、64 轨流星雨，香槟金 + 薄荷绿配色，动态心电图心跳卡与到期提醒。
+
+当前版本：**1.8.6**
+
+## 直接下载使用
+
+下载仓库根目录的 [`Adam-1.8.6.zip`](Adam-1.8.6.zip)，在 DStatus 面板「主题管理」里上传 zip 包即可安装启用。
+
+要求：DStatus ≥ 2.26.12.009。
+
+SHA-256（可选校验，安装不需要）：`ad3a9fba2779686d50084d39bde7fbe361ab8b546b767674ccfbf2f35f5bac7c`
+
+## 从源码构建
+
+```bash
+npm install
+npm run build
+npm run check
+npm run pack
+```
+
+构建产物在 `out/`。
+
+## 说明
+
+- 前台访客主题，覆盖 home / node / network-quality / service-status 四个页面。
+- 1.8.6 性能优化：次级页路由懒加载、星云噪声查表、浅色模式延迟绘制，视觉与 1.8.5 一致。
+
+## License
+
+MIT
