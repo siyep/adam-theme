@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import type { ColorPreference } from "../dstatus-theme";
+import {usePalette,type Mode} from "../Appearance";
 import {
-  getSdk,
   type LayoutWidthMode,
-  useConfig,
   useLayoutWidth,
-  useStore,
+  useLite,
   useThemeSettings
 } from "../sdk";
 
-const COLOR_OPTIONS: Array<{ id: ColorPreference; label: string }> = [
+const COLOR_OPTIONS: Array<{ id: Mode; label: string }> = [
   { id: "light", label: "浅色" },
   { id: "dark", label: "深色" },
-  { id: "system", label: "跟随系统" }
+  { id: "follow", label: "跟随面板" }
 ];
 
 const WIDTH_OPTIONS: Array<{ id: LayoutWidthMode; label: string }> = [
@@ -23,14 +21,13 @@ const WIDTH_OPTIONS: Array<{ id: LayoutWidthMode; label: string }> = [
 
 /**
  * 极简 3 态明暗与页面宽度切换器：
- * - 明暗仅同步官方 ds.colorMode，与官方默认主题配色/壁纸/毛玻璃完全解耦
+ * - 自动模式跟随面板，手动模式仅保存在本主题
  * - 页面宽度使用本主题私有 ds.storage，未覆盖时跟随站长 layoutWidth 配置
  */
 export function AppearanceMenu() {
-  const ds = getSdk();
-  const cfg = useConfig();
+  const {lite,setLite}=useLite();
   const settings = useThemeSettings();
-  const color = useStore(ds.colorMode);
+  const color = usePalette();
   const { effective: layoutWidth, setOverride: setLayoutWidth, resetOverride } = useLayoutWidth();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement | null>(null);
@@ -107,13 +104,13 @@ export function AppearanceMenu() {
           <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">显示模式</p>
           <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-0.5">
             {COLOR_OPTIONS.map((opt) => {
-              const active = color.preference === opt.id;
+              const active = color.choice === opt.id;
               return (
                 <button
                   key={opt.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => ds.colorMode.set(opt.id)}
+                  onClick={() => color.set(opt.id)}
                   className={`rounded-md py-1 text-xs font-medium transition-colors cursor-pointer ${
                     active
                       ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs"
@@ -153,11 +150,16 @@ export function AppearanceMenu() {
             </div>
           </div>
 
+          <label className="mt-3 flex items-center gap-2 text-xs cursor-pointer">
+            <input type="checkbox" checked={lite} onChange={e=>setLite(e.currentTarget.checked)}/>
+            轻量模式 · 关闭画布
+          </label>
           <div className="mt-3 border-t border-zinc-100 dark:border-zinc-800 pt-2 flex justify-end">
             <button
               type="button"
               onClick={() => {
-                ds.colorMode.set(cfg.appearance.defaultMode);
+                color.set("follow");
+                setLite(null);
                 resetOverride();
               }}
               className="text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors cursor-pointer"

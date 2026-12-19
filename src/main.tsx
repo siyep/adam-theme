@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import "./atlas.css";
 import { preloadSecondary } from "./SecondaryRoute";
 import { App } from "./App";
 

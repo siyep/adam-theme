@@ -1,11 +1,12 @@
+import {Astrolabe} from "./Astrolabe";
 import { memo, useEffect, useMemo, useState } from "react";
 import type { HomeQueryValue, OverviewValue, SortKey } from "../dstatus-theme";
-import { getSdk, MetricBar, RegionIcon, useConfig, useResource, useStore } from "../sdk";
+import { useLite, getSdk, MetricBar, RegionIcon, useConfig, useResource, useStore } from "../sdk";
 import {
-  CyberPulseStage,
+  ExpiryPanel,
   type ExpiryNoticeItem,
   type ExpiryNoticeSummary
-} from "./CyberPulseStage";
+} from "./ExpiryPanel";
 import { ThroughputRibbon } from "./ThroughputRibbon";
 
 interface SpeedSample {
@@ -34,9 +35,10 @@ function useMediaMatch(query: string, initial: boolean): boolean {
 /** 指标带第四列：THROUGHPUT（分格香槟金能量丝带 + 高亮流光扫过 + 右上 ↓金 / ↑蓝 双速率） */
 const ThroughputStripCell = memo(function ThroughputStripCell({
   speed,
-  live
+  lite,live
 }: {
   speed: OverviewValue["speed"];
+  lite:boolean;
   live: boolean;
 }) {
   const fm = getSdk().format;
@@ -69,6 +71,7 @@ const ThroughputStripCell = memo(function ThroughputStripCell({
     return mapped.length === 1 ? [mapped[0], mapped[0]] : mapped;
   }, [recorded]);
 
+
   const downText = fm.speed(speed.in).text;
   const upText = fm.speed(speed.out).text;
 
@@ -89,14 +92,14 @@ const ThroughputStripCell = memo(function ThroughputStripCell({
       </div>
 
       <div className="obs-ribbon-stage mt-3 w-full min-w-0">
-        {live && ribbonSeries.length >= 2 ? (
+        {lite ? <div className="lite-rule"/> : live && ribbonSeries.length >= 2 ? (
           <ThroughputRibbon series={ribbonSeries} height={42} />
         ) : (
           <div className="flex h-[42px] items-end pb-1">
             <MetricBar percent={live ? 36 : 12} severity="ok" heightClass="h-[3.5px]" accent="gold" />
           </div>
         )}
-        {live && <span className="obs-ribbon-sweep" aria-hidden="true" />}
+        {!lite && live && <span className="obs-ribbon-sweep" aria-hidden="true" />}
       </div>
     </div>
   );
@@ -132,9 +135,10 @@ export function HomeDashboard({
   const conn = useStore(ds.connection);
   const allNodesRes = useResource(ds.nodes);
 
+  const {lite}=useLite();
   const isTabletUp = useMediaMatch("(min-width: 640px)", true);
   const showNodes = cfg.home.nodesEnabled;
-  const showPulseStage = Boolean(showNodes && (isTabletUp || !cfg.home.regionMap.hideMobile));
+  const showInstrument = Boolean(showNodes && isTabletUp);
   const regionsVisible = ov.regions.length > 0;
 
   // 真实 SDK 全站节点到期汇总（不受当前筛选条件影响；正确处理永久/未设到期节点）
@@ -282,12 +286,12 @@ export function HomeDashboard({
       className="obs-hero relative z-10 pt-2 pb-1"
     >
       <div className="mx-auto w-full space-y-6">
-        {/* 顶部双栏主舞台（左视觉焦点 + 右动态心电图与节点到期提醒） */}
-        <div className={`obs-hero-top ${showPulseStage ? "has-stage" : ""}`}>
+        {/* 在线概况、区域星盘与到期提醒 */}
+        <div className={`obs-hero-top ${showInstrument ? "has-stage" : ""}`}>
           <div className="obs-hero-left relative z-20 flex min-w-0 flex-col gap-3.5">
-            {/* 眉线：00 OBSERVATORY + 发光态势胶囊 + SITE */}
+            {/* 眉线：EDEN OBSERVATORY + 发光态势胶囊 + SITE */}
             <div className="obs-eyebrow-bar">
-              <span className="obs-eyebrow-num shrink-0">00</span>
+              <span className="obs-eyebrow-num shrink-0">EDEN</span>
               <span className="shrink-0">OBSERVATORY</span>
               {showNodes && (
                 <span className={`obs-status-badge ${statusTone}`}>
@@ -394,7 +398,7 @@ export function HomeDashboard({
 
             {/* CONSTELLATIONS 地区星群药丸 */}
             {regionsVisible && (
-              <div className="mt-1 flex flex-wrap items-center gap-2">
+              <div className="atlas-regions mt-1 flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-zinc-500 dark:text-zinc-500 mr-0.5 shrink-0">
                   CONSTELLATIONS
                 </span>
@@ -439,15 +443,12 @@ export function HomeDashboard({
             )}
           </div>
 
-          {/* 右侧：上方动态多态心电图 + 下方节点到期提醒 */}
-          {showPulseStage && (
+          {showInstrument && <Astrolabe regions={cfg.home.regionMap.enabled && cfg.home.regionMap.showMap ? ov.regions : []} selected={selectedRegions}
+            hovered={hoveredRegion} select={onToggleRegion} hover={onHoverRegion}/>}
+          {showInstrument && (
             <div className="relative z-10 min-w-0 w-full">
-              <CyberPulseStage
-                offline={ov.offline}
+              <ExpiryPanel
                 total={ov.total}
-                inBps={ov.speed.in ?? 0}
-                outBps={ov.speed.out ?? 0}
-                latencyMs={avgLatency}
                 live={isLive}
                 expirySummary={expirySummary}
                 onShowUrgentFilter={
@@ -553,10 +554,10 @@ export function HomeDashboard({
             </button>
 
             {/* Col 4: THROUGHPUT (矩形微砖极光丝带 + 柔光扫过 + ↓金 ↑蓝 双速率) */}
-            <ThroughputStripCell
+            {isTabletUp && <ThroughputStripCell
               speed={ov.speed}
-              live={isLive}
-            />
+              live={isLive} lite={lite}
+            />}
 
             <div className="obs-sheen-clip" aria-hidden="true">
               <span className="obs-sheen-line obs-sheen-line--slow" />

@@ -39,7 +39,7 @@ export function splitRate(
   const idx = Math.max(0, Math.min(units.length - 1, Math.floor(Math.log(scaled) / Math.log(base))));
   const val = scaled / base ** idx;
 
-  // 对齐 DStatus / mjj.co.fo 读数精度：个位数保留两位小数（如 5.85Mbps），十位数保留一位，百位以上取整
+  // 对齐 DStatus 读数精度：个位数保留两位小数（如 5.85Mbps），十位数保留一位，百位以上取整
   const formatted =
     idx === 0 || val >= 100 ? String(Math.round(val)) : val < 10 ? val.toFixed(2) : val.toFixed(1);
 

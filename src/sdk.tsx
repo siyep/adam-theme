@@ -106,6 +106,26 @@ export function useConfig() {
 }
 
 /** 从 configuration.themeSettings 读取主题自定义配置（带类型安全默认值） */
+function readLiteOverride() {
+  return getSdk().storage.get<boolean | null>("atlas.lite", null);
+}
+
+export function useLite() {
+  const configured = useConfig().themeSettings?.lite === true;
+  const override = useSyncExternalStore(listenLite, readLiteOverride, readLiteOverride);
+  return {
+    lite: typeof override === "boolean" ? override : configured,
+    setLite(value: boolean | null) {
+      // null 表示持续跟随站点，而非复制当前设置。
+      getSdk().storage.set("atlas.lite", value);
+      window.dispatchEvent(new Event("atlas-lite"));
+    },
+  };
+}
+function listenLite(notify:()=>void){
+ window.addEventListener("atlas-lite",notify);
+ return ()=>window.removeEventListener("atlas-lite",notify);
+}
 export function useThemeSettings(): ThemeUserSettings {
   const cfg = useConfig();
   const raw = (cfg.themeSettings ?? {}) as Record<string, unknown>;

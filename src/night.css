@@ -1,0 +1,354 @@
+.obs-cosmos-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--obs-bg-canvas);
+}
+
+/* 暗色：纯净暖黑深空底色 + 极柔和中央漫反射底辉（星云不规则团簇形态全由双层域扭曲 fBm 静态画布呈现，杜绝规则椭圆与黑洞伪影） */
+[data-atlas="dark"] .obs-cosmos-nebula {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 66% 52% at 52% 48%, rgba(240, 179, 90, 0.052) 0%, rgba(210, 148, 86, 0.018) 54%, transparent 82%),
+    linear-gradient(180deg, #09090b 0%, #0a0a0c 52%, #070709 100%);
+}
+
+[data-atlas="light"] .obs-cosmos-nebula {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -6%, rgba(133, 90, 20, 0.072) 0%, transparent 65%),
+    linear-gradient(180deg, #f8f6f1 0%, #f4f1ea 100%);
+}
+
+/* 静态分形星云与不规则随机游走星团层（双层域扭曲 fBm + 120,000 颗成团微尘，挂载一次绘制，零动画零每帧开销） */
+[data-atlas="dark"] .obs-star-cloud {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* 三分层定向流动闪烁星尘（纯 GPU transform 漂移 + 分组 opacity 闪烁，无逐颗动画） */
+[data-atlas="dark"] .obs-star-layer {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
+  contain: strict;
+  will-change: transform;
+}
+
+[data-atlas="dark"] .obs-star-layer--far {
+  opacity: 0.74;
+  animation: obs-star-drift-far 56s ease-in-out infinite alternate;
+}
+
+[data-atlas="dark"] .obs-star-layer--mid {
+  opacity: 0.86;
+  animation: obs-star-drift-mid 40s ease-in-out infinite alternate;
+}
+
+[data-atlas="dark"] .obs-star-layer--near {
+  opacity: 0.90;
+  animation: obs-star-drift-near 28s ease-in-out infinite alternate;
+}
+
+@keyframes obs-star-drift-far {
+  0% {
+    transform: translate3d(-2.8%, -1.4%, 0);
+  }
+  100% {
+    transform: translate3d(3.2%, 1.8%, 0);
+  }
+}
+
+@keyframes obs-star-drift-mid {
+  0% {
+    transform: translate3d(-4.2%, 1.8%, 0);
+  }
+  50% {
+    transform: translate3d(0.4%, -0.8%, 0);
+  }
+  100% {
+    transform: translate3d(4.4%, -2.2%, 0);
+  }
+}
+
+@keyframes obs-star-drift-near {
+  0% {
+    transform: translate3d(-5.4%, 2.4%, 0);
+  }
+  50% {
+    transform: translate3d(0.6%, -0.6%, 0);
+  }
+  100% {
+    transform: translate3d(5.6%, -2.8%, 0);
+  }
+}
+
+[data-atlas="dark"] .obs-twinkle-a {
+  animation: obs-star-twinkle 3.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+[data-atlas="dark"] .obs-twinkle-b {
+  animation: obs-star-twinkle 5.1s ease-in-out 1.4s infinite;
+  will-change: opacity;
+}
+
+[data-atlas="dark"] .obs-twinkle-c {
+  animation: obs-star-twinkle 6.7s ease-in-out 2.7s infinite;
+  will-change: opacity;
+}
+
+@keyframes obs-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  42% {
+    opacity: 0.96;
+  }
+  68% {
+    opacity: 0.48;
+  }
+}
+
+/* 深空流星雨与轻盈数据流层（暗色专属，纯 GPU transform/opacity，不喧宾夺主） */
+.obs-datastream-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+[data-atlas="light"] .obs-star-cloud,
+[data-atlas="light"] .obs-star-layer,
+[data-atlas="light"] .obs-datastream-field {
+  display: none;
+}
+
+[data-atlas="dark"] .obs-stream-filament {
+  position: absolute;
+  left: -30%;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--obs-gold-rgb), 0.12) 36%,
+    rgba(var(--obs-gold-rgb), 0.48) 82%,
+    rgba(255, 244, 218, 0.86) 97%,
+    transparent 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: obs-filament-glide var(--f-dur, 14s) cubic-bezier(0.35, 0.02, 0.3, 1) var(--f-delay, 0s) infinite;
+}
+
+[data-atlas="dark"] .obs-stream-filament::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  top: -1px;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #fff4da;
+  box-shadow: 0 0 7px rgba(var(--obs-gold-rgb), 0.78);
+}
+
+[data-atlas="dark"] .obs-stream-filament.is-1 {
+  top: 24%;
+  width: 22vw;
+  min-width: 170px;
+  max-width: 320px;
+  --f-dur: 14.5s;
+  --f-delay: -3.2s;
+  --f-peak: 0.24;
+}
+
+[data-atlas="dark"] .obs-stream-filament.is-2 {
+  top: 72%;
+  width: 20vw;
+  min-width: 150px;
+  max-width: 290px;
+  --f-dur: 17.5s;
+  --f-delay: -9.6s;
+  --f-peak: 0.20;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--obs-mint-rgb), 0.10) 38%,
+    rgba(var(--obs-mint-rgb), 0.42) 84%,
+    rgba(220, 252, 238, 0.82) 97%,
+    transparent 100%
+  );
+}
+
+[data-atlas="dark"] .obs-stream-filament.is-2::after {
+  background: #dcfcee;
+  box-shadow: 0 0 7px rgba(var(--obs-mint-rgb), 0.72);
+}
+
+@keyframes obs-filament-glide {
+  0% {
+    transform: translate3d(-10vw, 14px, 0) rotate(-3.5deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--f-peak, 0.24);
+  }
+  72% {
+    opacity: var(--f-peak, 0.24);
+  }
+  92% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(145vw, -36px, 0) rotate(-3.5deg);
+    opacity: 0;
+  }
+}
+
+/* 同辐射点 64 轨四景深深空流星雨（近/中/远/深空丝雨四层，纯 GPU transform/opacity，绝不喧闹） */
+[data-atlas="dark"] .obs-meteor {
+  position: absolute;
+  height: 1px;
+  border-radius: 999px;
+  transform-origin: 100% 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--obs-gold-rgb), 0.13) 34%,
+    rgba(255, 236, 198, 0.70) 88%,
+    #fff9ec 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: obs-meteor-streak var(--m-dur, 7s) cubic-bezier(0.16, 0.84, 0.44, 1) var(--m-delay, 0s) infinite;
+}
+
+/* Tier 1 近景主流星：微亮头部点芒 */
+[data-atlas="dark"] .obs-meteor--hero {
+  height: 1.15px;
+}
+
+[data-atlas="dark"] .obs-meteor--hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -0.9px;
+  width: 2.6px;
+  height: 2.6px;
+  border-radius: 50%;
+  background: #fff9ec;
+  box-shadow:
+    0 0 7px rgba(var(--obs-gold-rgb), 0.88),
+    0 0 13px rgba(255, 244, 218, 0.34);
+}
+
+/* Tier 2 中景流星：细腻头部亮点 */
+[data-atlas="dark"] .obs-meteor--mid::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -0.6px;
+  width: 2.1px;
+  height: 2.1px;
+  border-radius: 50%;
+  background: #fff7e6;
+  box-shadow: 0 0 6px rgba(var(--obs-gold-rgb), 0.72);
+}
+
+/* Tier 3 远景细微流星：轻柔微头 */
+[data-atlas="dark"] .obs-meteor--far::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -0.4px;
+  width: 1.7px;
+  height: 1.7px;
+  border-radius: 50%;
+  background: #fff4da;
+  box-shadow: 0 0 4px rgba(var(--obs-gold-rgb), 0.56);
+}
+
+/* Tier 4 深空微丝雨流星：无 ::after 伪元素与阴影，纯 1px 极细渐隐光针，极轻量 GPU 合成 */
+[data-atlas="dark"] .obs-meteor--deep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--obs-gold-rgb), 0.08) 42%,
+    rgba(255, 236, 198, 0.54) 90%,
+    rgba(255, 249, 236, 0.88) 100%
+  );
+}
+
+/* 薄荷清辉色系变体 */
+[data-atlas="dark"] .obs-meteor--mint {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--obs-mint-rgb), 0.10) 38%,
+    rgba(220, 252, 238, 0.62) 88%,
+    #f3fff9 100%
+  );
+}
+
+[data-atlas="dark"] .obs-meteor--mint::after {
+  background: #f3fff9;
+  box-shadow: 0 0 6px rgba(var(--obs-mint-rgb), 0.78);
+}
+
+/* 象牙银白色系变体 */
+[data-atlas="dark"] .obs-meteor--ivory {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(238, 233, 223, 0.10) 38%,
+    rgba(255, 246, 228, 0.64) 88%,
+    #ffffff 100%
+  );
+}
+
+[data-atlas="dark"] .obs-meteor--ivory::after {
+  background: #ffffff;
+}
+
+@keyframes obs-meteor-streak {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--m-angle, 23deg)) scaleX(0.30);
+    opacity: 0;
+  }
+  1.8% {
+    opacity: var(--m-peak, 0.64);
+  }
+  9.6% {
+    opacity: var(--m-peak, 0.64);
+  }
+  14.5% {
+    transform: translate3d(var(--m-dx, 36vw), var(--m-dy, 16vw), 0) rotate(var(--m-angle, 23deg)) scaleX(1.06);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(var(--m-dx, 36vw), var(--m-dy, 16vw), 0) rotate(var(--m-angle, 23deg)) scaleX(1.06);
+    opacity: 0;
+  }
+}
+
+
+@media(max-width:700px){[data-atlas] .obs-meteor--deep{display:none}}
+@media(prefers-reduced-motion:reduce){
+ [data-atlas] .obs-cosmos-stage *{animation:none!important}
+}

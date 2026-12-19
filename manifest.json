@@ -3,8 +3,8 @@
   "type": "theme",
   "id": "adam-observatory",
   "name": "Adam",
-  "description": "暖黑星尘观测台主题：12.16 万颗分形域扭曲星云与随机游走不规则星团（无黑洞、无十字星）、64 轨流星雨。",
-  "version": "1.8.6",
+  "description": "夜间星尘观测台 · 日间铜版星历图，支持自动、深色、浅色及轻量模式。",
+  "version": "1.8.7",
   "author": "Adam",
   "license": "MIT",
   "engines": {

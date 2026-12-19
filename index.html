@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--ds:inject-->
+    <script>
+      (function () {
+        var root=document.documentElement, mode=root.dataset.colorMode;
+        // The panel's first-paint script runs synchronously. The SDK module is deferred.
+        try {
+          var choice=localStorage.getItem("adam-observatory:mode");
+          if(choice==="dark"||choice==="light")mode=choice;
+        } catch (_) {}
+        root.dataset.atlas=mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+      })();
+    </script>
+    <style>html[data-atlas=dark]{background:#0a0908;color-scheme:dark}html[data-atlas=light]{background:#f6f4ef;color-scheme:light}</style>
     <title>DStatus</title>
   </head>
   <body>

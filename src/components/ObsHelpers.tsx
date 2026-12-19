@@ -219,7 +219,7 @@ export const SlidingNavThumb = memo(function SlidingNavThumb({
 /* ==========================================================================
    2. PASSIVE rAF-THROTTLED HEADER SCROLL HOOK (C16)
       Toggles `data-scrolled="true"|"false"` on a target header ref or `.ds-nav-bg`
-      so the slim top bar shifts smoothly from transparent to blurred obsidian.
+      so the slim top bar shifts smoothly from transparent to an opaque surface.
    ========================================================================== */
 
 export interface UseScrolledHeaderOptions {

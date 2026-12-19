@@ -309,9 +309,12 @@ export const ThroughputRibbon = memo(function ThroughputRibbon({
       return progress < 1 || !scaleSettled;
     };
 
+    let lastDraw=-Infinity;
     const loop = (now: number) => {
       rafId = 0;
       if (disposed || prefersReduced || !isVisible || document.hidden) return;
+      if(now-lastDraw < 1000/30){rafId=requestAnimationFrame(loop);return;}
+      lastDraw=now;
       const needsMore = renderFrame(now);
       if (needsMore) {
         rafId = requestAnimationFrame(loop);
@@ -370,14 +373,14 @@ export const ThroughputRibbon = memo(function ThroughputRibbon({
     };
     motionQuery.addEventListener("change", onMotionChange);
 
-    // Refresh cached CSS color tokens when DStatus switches data-color-mode on <html>
+    // Refresh cached CSS color tokens when DStatus switches data-atlas on <html>
     const mo = new MutationObserver(() => {
       paletteRef.current = readPalette();
       renderFrame(performance.now());
     });
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-color-mode", "style"],
+      attributeFilter: ["class", "data-atlas", "style"],
     });
 
     return () => {

@@ -40,6 +40,12 @@
       "title": "展示 24h 网络走势与历史图表",
       "description": "控制首页 24 小时网络趋势条及节点详情历史曲线是否默认展开",
       "default": true
+    },
+    "lite": {
+      "type": "boolean",
+      "title": "轻量模式",
+      "description": "关闭星云、流星及 Canvas 波形，保留星盘和实时读数。",
+      "default": false
     }
   },
   "additionalProperties": false

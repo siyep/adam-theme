@@ -75,6 +75,7 @@ const NodeCard = memo(function NodeCard({
   const settings = useThemeSettings();
   const homeNetwork = useStore(ds.preferences.homeNetwork);
   const homeMemory = useStore(ds.preferences.homeMemory);
+  const [expanded,setExpanded]=useState(false);
   const [tagsExpanded, setTagsExpanded] = useState(false);
 
   const tone = severityTone(node.health.level);
@@ -151,6 +152,7 @@ const NodeCard = memo(function NodeCard({
       onMouseEnter={handleCardEnter}
       onMouseLeave={handleCardLeave}
       onMouseMove={handleCardMove}
+      data-expanded={expanded?"yes":"no"}
       data-health={healthAttr}
       className={`ds-surface obs-node-card group relative flex flex-col rounded-[10px] border ${
         pinned ? "is-pinned" : ""
@@ -160,7 +162,7 @@ const NodeCard = memo(function NodeCard({
       <div className="obs-card-light" aria-hidden="true" />
 
       {/* 顶部身份行（克制建筑感 10px 圆角 + 疏朗留白：国旗/节点名、分组/协议药丸、置顶与信号轨球） */}
-      <div className="relative z-[1] flex items-start justify-between gap-3">
+      <div className="atlas-name relative z-[1] flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <RegionIcon region={node.region} size="md" title={fm.region(node.region, "short").text} />
@@ -242,7 +244,7 @@ const NodeCard = memo(function NodeCard({
       </div>
 
       {/* 资源指标三列：CPU 香槟金 / MEM 冰蓝 / DSK 星云紫（细腻 4px 柔光渐隐条 + 极细刻度） */}
-      <div className="relative z-[1] grid grid-cols-3 gap-3.5">
+      <div className="atlas-resources relative z-[1] grid grid-cols-3 gap-3.5">
         <div>
           <div className="flex items-baseline justify-between gap-1 text-[12.5px]">
             <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-zinc-500 dark:text-zinc-400">CPU</span>
@@ -561,6 +563,8 @@ const NodeCard = memo(function NodeCard({
         </div>
       )}
 
+      <button type="button" className="atlas-expand" aria-label={expanded?"收起节点信息":"展开节点信息"}
+        aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 6l5 5 5-5"/></svg></button>
       {/* 标签区（支持真实配色与 +N 展开） */}
       {cfg.home.tagsVisible && node.tags.length > 0 && (
         <div className="flex flex-wrap items-center gap-1 pt-0.5">
@@ -768,7 +772,7 @@ export function HomePage() {
       )}
 
       {/* 极简无框单行目录控制栏（单行排完不折行，高级筛选按需展开，默认零噪声直出节点） */}
-      <section aria-label="节点筛选与排序" className="space-y-2">
+      <section aria-label="节点筛选与排序" data-filter-bar="" className="space-y-2">
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
           {/* 左：分组药丸（对齐原版截图：全部 N 金色描边激活，线路机/落地机/家宽/建站机带计数） */}
           <div className="ds-no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">

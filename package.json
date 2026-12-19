@@ -1,6 +1,6 @@
 {
-  "name": "dstatus-theme-react",
-  "version": "1.8.6",
+  "name": "adam-theme",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,11 @@
     "types": "dstatus theme types",
     "check": "dstatus theme check",
     "check:browser": "dstatus theme check --browser",
-    "pack": "dstatus theme pack && node scripts/pack.mjs"
+    "pack": "dstatus theme pack && node scripts/pack.mjs",
+    "verify-release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
+    "preact": "10.29.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

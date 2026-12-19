@@ -1,0 +1,28 @@
+.day-paper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    linear-gradient(#8a5b1209 1px, transparent 1px), linear-gradient(90deg, #8a5b1209 1px, transparent 1px),
+    radial-gradient(#8a5b1218 0.75px, transparent 0.9px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    8px 8px;
+}
+.day-paper div {
+  width: 76vw;
+  aspect-ratio: 1;
+  position: absolute;
+  top: -28vw;
+  right: -14vw;
+  border: 1px solid #8a5b1228;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 5.9%, #8a5b1214 6% calc(6% + 1px));
+  box-shadow: 0 0 0 6px #8a5b120a;
+}
+.day-paper div + div {
+  left: -45vw;
+  top: 32vh;
+}

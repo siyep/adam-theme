@@ -289,7 +289,7 @@ export function NqCompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-6 pb-6 sm:px-6 sm:pt-12 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-6 pb-6 sm:px-6 sm:pt-12 "
       onClick={onClose}
     >
       <div
@@ -746,7 +746,7 @@ export function NqTargetModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-6 pb-6 sm:px-6 sm:pt-12 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-6 pb-6 sm:px-6 sm:pt-12 "
       onClick={onClose}
     >
       <div
@@ -1335,7 +1335,7 @@ export function NqNodeDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/40 "
       onClick={onClose}
     >
       <aside
