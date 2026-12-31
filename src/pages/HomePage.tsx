@@ -368,8 +368,8 @@ const NodeCard = memo(function NodeCard({
       <div className="relative z-[1] border-t border-zinc-200/60 dark:border-zinc-800/75 pt-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2 text-[11.5px]">
           <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-            <RateSlot direction="down" bytesPerSec={node.net.inSpeed} unitMode={cfg.home.speedUnit} />
-            <RateSlot direction="up" bytesPerSec={node.net.outSpeed} unitMode={cfg.home.speedUnit} />
+            <RateSlot direction="down" bytesPerSec={node.net.outSpeed} unitMode={cfg.home.speedUnit} />
+            <RateSlot direction="up" bytesPerSec={node.net.inSpeed} unitMode={cfg.home.speedUnit} />
           </div>
           <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap font-mono tabular-nums text-[11px] text-zinc-500 dark:text-zinc-400">
             {node.online && showFields.uptime && node.uptime !== null && (
@@ -1121,10 +1121,10 @@ export function HomePage() {
                     {sortArrow("disk")}
                   </button>
                 </th>
-                <th className={`px-2 ${headPy} font-medium`} aria-sort={ariaSortFor("inSpeed")}>
-                  <button type="button" onClick={() => applySort("inSpeed")} className="inline-flex items-center gap-0.5 whitespace-nowrap cursor-pointer hover:text-zinc-900 dark:hover:text-zinc-100">
+                <th className={`px-2 ${headPy} font-medium`} aria-sort={ariaSortFor("outSpeed")}>
+                  <button type="button" onClick={() => applySort("outSpeed")} className="inline-flex items-center gap-0.5 whitespace-nowrap cursor-pointer hover:text-zinc-900 dark:hover:text-zinc-100">
                     <span>实时速率</span>
-                    {sortArrow("inSpeed")}
+                    {sortArrow("outSpeed")}
                   </button>
                 </th>
                 <th className={`px-2 ${headPy} font-medium`} aria-sort={ariaSortFor("remainingTraffic")}>
@@ -1276,8 +1276,8 @@ export function HomePage() {
                       </div>
                     </td>
                     <td className={`px-2 ${rowPy} font-mono text-[11px]`}>
-                      <div>↓ <NumCell value={fm.speed(node.net.inSpeed)} /></div>
-                      <div className="text-zinc-400">↑ <NumCell value={fm.speed(node.net.outSpeed)} /></div>
+                      <div>↓ <NumCell value={fm.speed(node.net.outSpeed)} /></div>
+                      <div className="text-zinc-400">↑ <NumCell value={fm.speed(node.net.inSpeed)} /></div>
                     </td>
                     <td className={`px-2 ${rowPy} font-mono text-[11px] whitespace-nowrap`}>
                       {node.traffic.readState === "ok" ? (
