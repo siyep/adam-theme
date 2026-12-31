@@ -135,8 +135,8 @@ function OverviewTab({
   const speedLabels = (speedHist.data?.t ?? []).map((ms) =>
     fm.dateTime(Math.floor(ms / 1000), histRange === "10min" || histRange === "1h" ? "time" : "datetime").text
   );
-  const speedIn = speedHist.data?.inSpeed ?? [];
-  const speedOut = speedHist.data?.outSpeed ?? [];
+  const speedIn = speedHist.data?.outSpeed ?? [];
+  const speedOut = speedHist.data?.inSpeed ?? [];
   const speedHasSamples = hasFiniteNumber(speedIn) || hasFiniteNumber(speedOut);
   const speedHasNonZero =
     speedIn.some((x) => typeof x === "number" && x > 0) ||
@@ -296,10 +296,10 @@ function OverviewTab({
           </div>
           <div className="flex items-baseline gap-3 text-base font-semibold text-zinc-950 dark:text-zinc-50">
             <span>
-              ↓ <NumCell value={fm.speed(v.net.inSpeed)} align="left" />
+              ↓ <NumCell value={fm.speed(v.net.outSpeed)} align="left" />
             </span>
             <span>
-              ↑ <NumCell value={fm.speed(v.net.outSpeed)} align="left" />
+              ↑ <NumCell value={fm.speed(v.net.inSpeed)} align="left" />
             </span>
           </div>
           <div className="space-y-1">
@@ -318,7 +318,7 @@ function OverviewTab({
               TCP {fm.count(d.connections.tcp).text}（建连 {fm.count(d.connections.tcpEstablished).text} / 监听 {fm.count(d.connections.tcpListen).text}）
             </p>
             <p className="truncate">
-              UDP {fm.count(d.connections.udp).text} · 累计 ↓{fm.bytes(v.net.inTotal).text} ↑{fm.bytes(v.net.outTotal).text}
+              UDP {fm.count(d.connections.udp).text} · 累计 ↓{fm.bytes(v.net.outTotal).text} ↑{fm.bytes(v.net.inTotal).text}
             </p>
             {d.networkDevices.selection.state === "fallback" ||
             d.networkDevices.selection.state === "unresolved" ? (
