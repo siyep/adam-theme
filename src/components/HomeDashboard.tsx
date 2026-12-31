@@ -11,8 +11,8 @@ import { ThroughputRibbon } from "./ThroughputRibbon";
 
 interface SpeedSample {
   t: number;
-  inBps: number;
   outBps: number;
+  inBps: number;
 }
 
 const TREND_WINDOW_SEC = 60;
@@ -43,37 +43,37 @@ const ThroughputStripCell = memo(function ThroughputStripCell({
 }) {
   const fm = getSdk().format;
   const [{ samples: recorded }, setTrend] = useState<{ samples: SpeedSample[] }>(() =>
-    speed.in !== null && speed.out !== null
-      ? { samples: [{ t: Date.now(), inBps: speed.in, outBps: speed.out }] }
+    speed.out !== null && speed.in !== null
+      ? { samples: [{ t: Date.now(), outBps: speed.out, inBps: speed.in }] }
       : { samples: [] }
   );
 
   useEffect(() => {
-    if (speed.in === null || speed.out === null) return;
+    if (speed.out === null || speed.in === null) return;
     const now = Date.now();
-    const inVal = speed.in;
-    const outVal = speed.out;
+    const inVal = speed.out;
+    const outVal = speed.in;
     setTrend((prev) => {
       const last = prev.samples[prev.samples.length - 1];
       if (last && now - last.t > TREND_GAP_MS) {
-        return { samples: [{ t: now, inBps: inVal, outBps: outVal }] };
+        return { samples: [{ t: now, outBps: inVal, inBps: outVal }] };
       }
       if (last && now - last.t < 750) return prev;
       const cutoff = now - TREND_WINDOW_SEC * 1000;
       const kept = prev.samples.filter((s) => s.t >= cutoff);
-      return { samples: [...kept, { t: now, inBps: inVal, outBps: outVal }] };
+      return { samples: [...kept, { t: now, outBps: inVal, inBps: outVal }] };
     });
-  }, [speed.in, speed.out]);
+  }, [speed.out, speed.in]);
 
   const ribbonSeries = useMemo(() => {
     if (recorded.length === 0) return [];
-    const mapped = recorded.map((s) => ({ ts: s.t, downBps: s.inBps, upBps: s.outBps }));
+    const mapped = recorded.map((s) => ({ ts: s.t, downBps: s.outBps, upBps: s.inBps }));
     return mapped.length === 1 ? [mapped[0], mapped[0]] : mapped;
   }, [recorded]);
 
 
-  const downText = fm.speed(speed.in).text;
-  const upText = fm.speed(speed.out).text;
+  const downText = fm.speed(speed.out).text;
+  const upText = fm.speed(speed.in).text;
 
   return (
     <div className="obs-m-col obs-m-col--wide min-w-0">
